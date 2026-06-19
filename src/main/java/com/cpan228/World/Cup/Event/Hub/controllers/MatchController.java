@@ -54,7 +54,20 @@ public class MatchController {
 
 
 
+public Match getMatchById(Long id) {
 
+    if (id == null) {
+        return null;
+    }
+
+    for (Match match : matchList) {
+        if (match.getId().equals(id)) {
+            return match;
+        }
+    }
+
+    return null;
+}
 
 
 }

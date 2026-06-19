@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Create Event</title>
+</head>
+<body>
+
+<h1>Create Watch Event</h1>
+
+<form th:action="@{/create-event}"
+      th:object="${watchEvent}"
+      method="post">
+
+    <label>Title</label>
+    <input type="text" th:field="*{title}">
+    <br><br>
+
+    <label>Venue</label>
+    <input type="text" th:field="*{venue}">
+    <br><br>
+
+    <label>Date & Time</label>
+    <input type="datetime-local" th:field="*{eventTime}">
+    <br><br>
+
+    <label>Capacity</label>
+    <input type="number" th:field="*{capacity}">
+    <br><br>
+
+    <label>Match</label>
+
+    <select th:field="*{match.id}">
+        <option th:each="match : ${matches}"
+                th:value="${match.id}"
+                th:text="${match.homeTeam.name + ' vs ' + match.awayTeam.name}">
+        </option>
+    </select>
+
+    <br><br>
+
+    <button type="submit">Create Event</button>
+
+</form>
+
+</body>
+</html>
